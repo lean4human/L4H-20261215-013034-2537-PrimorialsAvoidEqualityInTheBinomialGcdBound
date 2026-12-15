@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=0、k=1 被排除，k=2 与 k=⌊n/2⌋ 在区间内。偶数 n 的中点保留。",
+      "clause": "minimum-over-nontrivial-indices",
+      "conclusion": "Lean 第 4–5 行所得 f 与印本第 98 页式（6）前所定义的函数逐值相同。",
+      "definitions": "Nat.gcd 取 n 与二项式系数本身的最大公因数。sInf 在自然数的非空值集上给出其中最小的数。",
+      "dependencies": "目标依赖 Mathlib 的自然数 choose、gcd、除法和 sInf。非空性保证取到自然数最小元。",
+      "hypotheses": "整数 k 受到 1<k 的下界，故可在自然数中量化。自然数 n/2 恰好给出向下取整的上界。",
+      "nonvacuity": "合数 n 最小为 4，故 k=2 合法。每个候选 n 至少为 210，值集同样非空。",
+      "quantifiers": "对固定的候选 n，值集用存在量词找遍所有满足双边条件的自然数 k，再对整个值集取最小值。",
+      "scope_and_credit": "原定义属于 Erdős 与 Szekeres。冻结稿英文第 5 行及中文第 33 行保留同一计算。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一般合数定义从 n=4 开始。候选的最小 n 为 210，截断等于 6 时的 n=30 不进入全称范围。",
+      "clause": "composite-domain",
+      "conclusion": "由产出的 n 已经合数，Lean 第 6–7 行无需另加 `¬ n.Prime ∧ 1 < n` 前提。",
+      "definitions": "合数指大于 1 且非素的整数。大于 6 的整数截断恰好对应 Lean 中满足同一下界的自然数。",
+      "dependencies": "素数过滤包含四个明示素数，有限集乘积含其因子，且每个乘数为正。这些性质推出合数域和非空性。",
+      "hypotheses": "过滤后的乘积含 2、3、5、7，因此 n≥210，并且可分解为两个大于 1 的因子。",
+      "nonvacuity": "每个有效截断允许 k=2，自然数值集有实际元素。t=7 已产生一个对象。",
+      "quantifiers": "原定义的合数域在本子问中由每个截断所决定的 n 实现。全称量词覆盖任意大于 6 的自然数截断。",
+      "scope_and_credit": "冻结稿第 15、39 行给出合数释义。印本第 98 页式（7）引入合数设定，第 99 页首段指定本子族。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "t=7 给出 210。t=8、9、10 重复该值，t=11 纳入新因子 11。t=6 排除 30。",
+      "clause": "all-eligible-primorials",
+      "conclusion": "Lean 第 6–7 行给出原刊所列全部乘积，从 2×3×5×7 开始，保留含截止素数的边界。",
+      "definitions": "Finset.range (t + 1) 含 0 至 t，Nat.Prime 过滤去掉非素项，prod id 将保留的素数各乘一次。",
+      "dependencies": "区间右端按 range 的定义包含 t，每个 Finset 元素只出现一次。整数 t>6 自动是自然数。",
+      "hypotheses": "原刊第 99 页首段用 k>6 作截断。冻结稿改用 t，使截断与定义 f 的二项式下标容易区分。",
+      "nonvacuity": "首个截断 t=7 及首个乘积 210 都实际存在。原刊用这个乘积展示不取等号。",
+      "quantifiers": "全称量化每个 t>6。任何原文允许的素数连乘都有相应截断，合数截断产生的重复值不改变全称断言。",
+      "scope_and_credit": "素数连乘子问来自印本第 99 页首段的 'Numbers of the form' 句。冻结稿第 7、35 行登记这项全称猜测。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=12 时两值分别是 4 和 3，一般合数需要保留区别。首个候选 210 的两值均为 7。",
+      "clause": "greatest-prime-power-divisor",
+      "conclusion": "在此域中 n.primeFactors.sup id 等于原刊的最大素数幂。它为正且整除 n，自然数除法给出精确商。",
+      "definitions": "原刊写 P(n) 表示最大素数幂因子，索引写 P(n) 表示最大素因子。冻结稿以 Q(n) 指原刊约定。",
+      "dependencies": "有限素数乘积的唯一分解给出因子及其指数，Mathlib 的 primeFactors 和 sup 取最大素因子。",
+      "hypotheses": "每个进入乘积的素数只出现一次，故每个素因子的赋值等于 1，n 无平方因子。",
+      "nonvacuity": "候选至少有素因子 2、3、5、7，取有限上确界得到实际素因子，分母有正值。",
+      "quantifiers": "对每个有效截断分别计算产出 n 的最大因子。最大值对该数的有限非空素因子集取。",
+      "scope_and_credit": "原刊约定见印本第 98 页式（7）下一行。Erdős #700 首项及固定 700.lean 第 51–56 行可对照两个约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首例 f(210)=14<30。前一个素数连乘的 f(30)=6=30/5，符合排除截断 t=6 的要求。",
+      "clause": "strictness-of-the-bound",
+      "conclusion": "在已有上界下，不等于等价于严格小于。目标的肯定与否定都直接回答第 99 页首段的同一个子问。",
+      "definitions": "右侧 n/Q(n) 在候选域为精确整数商。左侧是所有允许下标的最大公因数中的最小值。",
+      "dependencies": "二项式恒等式 C(n,q)=(n/q)C(n−1,q−1) 及后项模 q 为 1 给出该上界的合法见证。",
+      "hypotheses": "令 q 为候选的最大素因子，q 是合法下标。由第 98 页式（7）的见证可得 f(n)≤n/q。",
+      "nonvacuity": "每个候选的区间含 k=2，也含用于验证上界的 k=q。分母 q≥7 使商有确定的正值。",
+      "quantifiers": "目标问每个有效 t 是否都避开等号。其否定等价于存在一个 t>6 所对应的素数连乘达到等号。",
+      "scope_and_credit": "原刊第 99 页首段先问完整分类，再明确提出素数连乘猜测。Palomar v1 的可核证明归于同页式（8）。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e47144df95a7798b8229046571441cbf6a0c8365865d845c8f2ccbd7e91af17",
+  "repository": "lean4human/L4H-20261215-013034-2537-PrimorialsAvoidEqualityInTheBinomialGcdBound",
+  "reviewer_operation": "site-review-ZXm0Y5mBRg9eDjSyjiGMEEsS8g2dyClCS4IkQTOvPzA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本第 99 页首段明确对截断大于 6 的素数连乘提出不取等号，并给出 210 的例式。按印本第 98 页式（7）在此域的有效上界，这与对全部该类乘积断言严格小于等价。自然数下标与向下取整完整保留式（6）之前的最小值，素数连乘的无平方因子性质完整保留原刊分母。证明冻结目标即可证明原猜测，否证即可推出某个允许的素数连乘取等号。两种验收方向均无需额外判据。",
+  "source_digest": "7499dc611c8e41cd9ce9dd5674d1c8782ba39f599185fa4fb57719ee569fde09",
+  "target_id": "proposition"
+}
