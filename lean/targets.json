@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-013034-2537-PrimorialsAvoidEqualityInTheBinomialGcdBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c73d26900af5caaefe0f30ffb3a107bd319d4e7969c7b5e450d4ab14c41a07a4",
+      "source": {
+        "revision": "e4e2957ed61d0970608167177cfb2e25170c63e4",
+        "path": "README.md",
+        "sha256": "61a9090ea4d455e6d3b94d03c7f7f26bcfc44d9caa0adfdf505e360d7d78cc19",
+        "authors": [
+          "Paul Erdős",
+          "George Szekeres"
+        ],
+        "locator": "Printed p. 99, opening paragraph after the equality-classification question, including the example at 210. Definitions on printed p. 98 at equations (6) and (7). 印本第 99 页首段，完整分类提问后的素数阶乘猜测及 210 的例子。定义见第 98 页式（6）和式（7）附近。",
+        "prior_credit": "Erdős and Szekeres proposed the primorial non-equality and exhibited the primorial 210. Erdős 与 Szekeres 提出素数阶乘不取等号的猜测，并给出 210 的例子。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For a composite integer $n$, let $f(n)=\\min_{2\\le k\\le \\lfloor n/2\\rfloor}\\gcd\\!\\left(n,\\binom{n}{k}\\right)$.\n\nFor each integer cutoff $t>6$, put $n=\\prod_{p\\le t,\\ p\\ \\mathrm{prime}}p$ and let $Q(n)$ be the largest prime-power divisor of $n$. Does every such $n$ satisfy $f(n)\\ne n/Q(n)$?",
+          "title": "Do primorials from seven onward avoid equality in the binomial gcd bound?",
+          "value": "Freezes the stated test on all primorials from seven onward, whose squarefreeness identifies the two divisor conventions."
+        },
+        "zh": {
+          "statement": "对合数 $n$，令 $f(n)=\\min_{2\\le k\\le \\lfloor n/2\\rfloor}\\gcd\\!\\left(n,\\binom{n}{k}\\right)$。\n\n对每个整数截断参数 $t>6$，令 $n=\\prod_{p\\le t,\\ p\\ \\mathrm{prime}}p$，并以 $Q(n)$ 表示 $n$ 的最大素数幂因子。是否每个这样的 $n$ 都满足 $f(n)\\ne n/Q(n)$？",
+          "title": "从七起的素数阶乘是否都避开二项式公因数上界的等号？",
+          "value": "固定从七起所有素数阶乘的等号问题。这些数均无平方因子，两种最大因子约定在此一致。"
+        }
+      }
+    }
+  }
 }
