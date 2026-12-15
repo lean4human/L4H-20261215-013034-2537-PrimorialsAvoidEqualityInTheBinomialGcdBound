@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c73d26900af5caaefe0f30ffb3a107bd319d4e7969c7b5e450d4ab14c41a07a4",
-      "source": {
-        "revision": "f86f31ad1a41970908a7e21ebbef69f9b74797a4",
-        "path": "README.md",
-        "sha256": "7499dc611c8e41cd9ce9dd5674d1c8782ba39f599185fa4fb57719ee569fde09",
-        "authors": [
-          "Paul Erdős",
-          "George Szekeres"
-        ],
-        "locator": "Printed p. 99, opening paragraph after the equality-classification question, including the example at 210. Definitions on printed p. 98 at equations (6) and (7). 印本第 99 页首段，完整分类提问后的素数阶乘猜测及 210 的例子。定义见第 98 页式（6）和式（7）附近。",
-        "prior_credit": "Erdős and Szekeres proposed the primorial non-equality and exhibited the primorial 210. Erdős 与 Szekeres 提出素数阶乘不取等号的猜测，并给出 210 的例子。"
-      },
       "reading": {
         "en": {
           "statement": "For a composite integer $n$, let $f(n)=\\min_{2\\le k\\le \\lfloor n/2\\rfloor}\\gcd\\!\\left(n,\\binom{n}{k}\\right)$.\n\nFor each integer cutoff $t>6$, put $n=\\prod_{p\\le t,\\ p\\ \\mathrm{prime}}p$ and let $Q(n)$ be the largest prime-power divisor of $n$. Does every such $n$ satisfy $f(n)\\ne n/Q(n)$?",
@@ -36,7 +23,44 @@
           "title": "从七起的素数阶乘是否都避开二项式公因数上界的等号？",
           "value": "固定从七起所有素数阶乘的等号问题。这些数均无平方因子，两种最大因子约定在此一致。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "t=6 的 n=30 取等号并明确排除。t=7 的 n=210 取严格不等。t=8、9、10 保留同一乘积。下标 k=2 及 k=⌊n/2⌋ 均包含。",
+        "correspondence": {
+          "conclusion": "对每个这样的 n 断言 f(n)≠n/Q(n)。在此域式（7）给出 f(n)≤n/Q(n)，因此目标等价于严格小于。",
+          "correspondence": "冻结稿第 5、7、15 行与第 33、35、39 行表达同一定义和量词。Target.lean 第 4–5 行实现最小值，第 6–7 行枚举截断及对应乘积，第 8 行实现不等号与精确商。",
+          "definitions": "最小值取自 2≤k≤⌊n/2⌋ 的 gcd(n,C(n,k))。n 为所有不超过整数 t 的素数之积。Q(n) 为 n 的最大素数幂因子。",
+          "hypotheses": "对每个整数截断 t>6 使用其素数连乘。乘积含 2、3、5、7，因而自然满足合数条件。全部素因子的指数均为 1。",
+          "reviewer": "site-review-ZXm0Y5mBRg9eDjSyjiGMEEsS8g2dyClCS4IkQTOvPzA",
+          "scope": "审核对象是印本第 99 页首段的完整素数连乘猜测。该页后续式（8）和式（9）后的段落分别提出严格平方根无穷性和逐正对数幂的最终上界。",
+          "source_statement": "ErSz78 印本第 99 页首段，在合数取等号的分类问题之后，从 “Numbers of the form” 到 210 的例式。定义在第 98 页式（6）之前，原刊的分母约定在式（7）之后。"
+        },
+        "dependencies": "Target.lean 仅直接导入 Mathlib。数学比对依赖自然数最小值、二项式系数、最大公因数、有限乘积及质因数分解的标准定义。",
+        "domains": "截断 t>6 与非平凡下标 k>1 可从整数无损转为自然数。n 为正合数，gcd、二项式系数及商均有自然数含义。",
+        "evidence": {
+          "audit_sha256": "f210e01d0743a83010d164de6aa950a42003b2c192add703849e6ae6c52ab37f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e47144df95a7798b8229046571441cbf6a0c8365865d845c8f2ccbd7e91af17"
+        },
+        "nonvacuity": "t=7 合法。每个合法乘积都至少为 210，并含若干素因子，因此最小值域非空，分母的最大素因子存在且为正。",
+        "preparer": "site-publication-f86f31ad1a41970908a7e21ebbef69f9b74797a4",
+        "reviewer": "site-review-ZXm0Y5mBRg9eDjSyjiGMEEsS8g2dyClCS4IkQTOvPzA",
+        "source_sha256": "7499dc611c8e41cd9ce9dd5674d1c8782ba39f599185fa4fb57719ee569fde09",
+        "target_digest": "c73d26900af5caaefe0f30ffb3a107bd319d4e7969c7b5e450d4ab14c41a07a4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "George Szekeres"
+        ],
+        "locator": "Printed p. 99, opening paragraph after the equality-classification question, including the example at 210. Definitions on printed p. 98 at equations (6) and (7). 印本第 99 页首段，完整分类提问后的素数阶乘猜测及 210 的例子。定义见第 98 页式（6）和式（7）附近。",
+        "path": "README.md",
+        "prior_credit": "Erdős and Szekeres proposed the primorial non-equality and exhibited the primorial 210. Erdős 与 Szekeres 提出素数阶乘不取等号的猜测，并给出 210 的例子。",
+        "revision": "f86f31ad1a41970908a7e21ebbef69f9b74797a4",
+        "sha256": "7499dc611c8e41cd9ce9dd5674d1c8782ba39f599185fa4fb57719ee569fde09"
+      },
+      "state": "ready",
+      "target_digest": "c73d26900af5caaefe0f30ffb3a107bd319d4e7969c7b5e450d4ab14c41a07a4"
     }
   }
 }
